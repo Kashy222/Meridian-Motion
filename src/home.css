@@ -1980,6 +1980,7 @@ body.has-mobile-menu::before {
   font-weight: 600;
   color: var(--mm-olive-deep);
   text-decoration: none;
+  white-space: nowrap;
   transition: color var(--dur-fast) ease;
 }
 
@@ -2567,7 +2568,6 @@ body.has-mobile-menu::before {
   }
 
   .services-grid,
-  .blog-grid,
   .team-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2583,6 +2583,10 @@ body.has-mobile-menu::before {
 }
 
 @media (max-width: 54rem) {
+  .blog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .mv-row,
   .mv-row.is-reversed {
     grid-template-columns: minmax(0, 1fr);
@@ -2609,19 +2613,39 @@ body.has-mobile-menu::before {
     padding-block: 1.5rem;
   }
 
+  .highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1rem;
+  }
+
+  .highlight-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .highlight-icon {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+
+  .highlight-icon svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .conditions-panel {
+    padding: 1.15rem;
+  }
+
   .services-grid,
   .blog-grid,
   .why-cards,
   .team-grid,
   .quotes-grid,
-  .highlights-grid,
   .footer-grid,
   .collage-top {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .highlights-grid {
-    gap: 0.95rem;
   }
 
   .footer-bottom {
@@ -2642,6 +2666,10 @@ body.has-mobile-menu::before {
 }
 
 @media (max-width: 36rem) {
+  .collage-stat-copy span {
+    white-space: normal;
+  }
+
   .insta-grid {
     gap: 0.75rem;
   }

@@ -69,7 +69,7 @@
     </header>
 
     <main id="main-content">
-      <section class="page-top is-tinted" aria-labelledby="page-heading">
+      <section class="page-top" aria-labelledby="page-heading">
         <div class="container">
           <div class="page-top-head">
             <div class="page-top-copy">
@@ -78,103 +78,97 @@
                 Book Your <span class="accent">Consultation</span>
               </h1>
               <p class="page-lead">
-                Call, message us on WhatsApp, or visit our clinic in Khadakpada, Kalyan (W). Every session gives you 40–60 minutes of dedicated one-on-one care.
+                Message us on WhatsApp, give us a call, or visit our clinic in Khadakpada, Kalyan (W). Sessions last 40–60 minutes with full one-to-one care.
               </p>
             </div>
           </div>
 
           <div class="contact-grid">
-          <div class="contact-form-card" data-reveal>
-            <div>
-              <p class="eyebrow">Request a Slot</p>
-              <h2 class="section-title">Message us on WhatsApp</h2>
+            <div class="contact-form-card" data-reveal>
+              <div>
+                <p class="eyebrow">Request a Slot</p>
+                <h2 class="section-title">Message us on WhatsApp</h2>
+              </div>
+
+              <form class="form-grid" data-whatsapp-form>
+                <div class="form-field">
+                  <label for="contact-name">Your name</label>
+                  <input id="contact-name" name="name" type="text" placeholder="Full name" required />
+                </div>
+                <div class="form-field">
+                  <label for="contact-service">How can we help?</label>
+                  <select id="contact-service" name="service">
+                    <option value="General consultation">General consultation</option>
+                    <option value="Musculoskeletal Physiotherapy">Musculoskeletal Physiotherapy</option>
+                    <option value="Sports Injury & Manual Therapy">Sports Injury &amp; Manual Therapy</option>
+                    <option value="Dry Needling / DTCM">Dry Needling / DTCM</option>
+                    <option value="Post-Surgical Rehab">Post-Surgical Rehab</option>
+                    <option value="Therapeutic Taping (CKTP)">Therapeutic Taping (CKTP)</option>
+                    <option value="Home Visit Physiotherapy">Home Visit Physiotherapy</option>
+                  </select>
+                </div>
+                <div class="form-field is-full">
+                  <label for="contact-message">Brief note (optional)</label>
+                  <textarea id="contact-message" name="message" placeholder="Pain area, preferred morning/evening slot, or any questions..."></textarea>
+                </div>
+                <div class="form-field is-full">
+                  <button class="btn btn-cta-hero btn-upper" type="submit" style="justify-self: start;">
+                    <span>Send via WhatsApp</span>
+                    <span class="btn-cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></span>
+                  </button>
+                </div>
+              </form>
+
+              <p class="form-note">
+                Opens WhatsApp with your pre-filled message ready to send to <strong class="no-break">+91 90822 77978</strong>.
+              </p>
             </div>
 
-            <form class="form-grid" data-whatsapp-form>
-              <div class="form-field">
-                <label for="contact-name">Your name</label>
-                <input id="contact-name" name="name" type="text" placeholder="Full name" required />
-              </div>
-              <div class="form-field">
-                <label for="contact-phone">Phone number</label>
-                <input id="contact-phone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" required />
-              </div>
-              <div class="form-field is-full">
-                <label for="contact-service">How can we help?</label>
-                <select id="contact-service" name="service">
-                  <option value="General consultation">General consultation</option>
-                  <option value="Musculoskeletal Physiotherapy">Musculoskeletal Physiotherapy</option>
-                  <option value="Sports Injury & Manual Therapy">Sports Injury &amp; Manual Therapy</option>
-                  <option value="Dry Needling / DTCM">Dry Needling / DTCM</option>
-                  <option value="Post-Surgical Rehab">Post-Surgical Rehab</option>
-                  <option value="Therapeutic Taping (CKTP)">Therapeutic Taping (CKTP)</option>
-                  <option value="Home Visit Physiotherapy">Home Visit Physiotherapy</option>
-                </select>
-              </div>
-              <div class="form-field is-full">
-                <label for="contact-message">Brief note (optional)</label>
-                <textarea id="contact-message" name="message" placeholder="Pain area, preferred morning/evening slot, or any questions..."></textarea>
-              </div>
-              <div class="form-field is-full">
-                <button class="btn btn-cta-hero btn-upper" type="submit" style="justify-self: start;">
-                  <span>Send via WhatsApp</span>
-                  <span class="btn-cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></span>
-                </button>
-              </div>
-            </form>
+            <div class="contact-direct" data-reveal>
+              <p class="contact-direct-lead">Prefer to call or check timings before booking? Everything you need is right here.</p>
 
-            <p class="form-note">
-              Submitting opens WhatsApp directly with your pre-filled message to <strong>+91 90822 77978</strong>. Prefer to talk? Call us directly during clinic hours.
-            </p>
-          </div>
+              <dl class="visit-ledger contact-ledger">
+                <div class="visit-ledger-row">
+                  <dt>Hours</dt>
+                  <dd class="tabular">
+                    <strong>Monday to Saturday</strong>
+                    <span>9:00 AM – 1:30 PM &nbsp;·&nbsp; 3:00 PM – 8:00 PM</span>
+                  </dd>
+                </div>
+                <div class="visit-ledger-row">
+                  <dt>Call / WhatsApp</dt>
+                  <dd>
+                    <a href="tel:+919082277978" class="visit-ledger-link tabular">+91 90822 77978</a>
+                  </dd>
+                </div>
+              </dl>
 
-          <div class="visit-location" data-reveal>
-            <div class="visit-location-copy">
-              <span class="visit-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                Location
-              </span>
-              <p class="visit-value">306, 3rd Floor, 9 Square Apartment, Sai Chowk, near Khadakpada Circle, Kalyan (W) 421301</p>
-            </div>
+              <div class="contact-map-group">
+                <div class="contact-map-copy">
+                  <span class="visit-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    Location
+                  </span>
+                  <p class="visit-value">306, 3rd Floor, 9 Square Apartment, Sai Chowk, near Khadakpada Circle, Kalyan (W) 421301</p>
+                </div>
 
-            <dl class="visit-ledger" style="margin-block-start: 0.25rem;">
-              <div class="visit-ledger-row">
-                <dt>Hours</dt>
-                <dd class="tabular">
-                  <strong>Monday to Saturday</strong>
-                  <span>9:00 AM – 1:30 PM &nbsp;·&nbsp; 3:00 PM – 8:00 PM</span>
-                </dd>
+                <div class="contact-map-frame">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3766.425667104996!2d73.13600641470433!3d19.26384218698048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be796677f43db43%3A0xb3bfbb0dfa16f21c!2s9%20Square%20Apartment!5e0!3m2!1sen!2sin!4v1714467000000!5m2!1sen!2sin"
+                    title="Map showing Meridian Motion clinic at 9 Square Apartment, Khadakpada, Kalyan (W)"
+                    width="600"
+                    height="210"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"
+                  ></iframe>
+                </div>
               </div>
-              <div class="visit-ledger-row">
-                <dt>Call / WhatsApp</dt>
-                <dd>
-                  <a href="tel:+919082277978" class="visit-ledger-link tabular">+91 90822 77978</a>
-                </dd>
-              </div>
-              <div class="visit-ledger-row">
-                <dt>Instagram</dt>
-                <dd>
-                  <a href="https://instagram.com/meridianmotion9" class="visit-ledger-link" target="_blank" rel="noopener noreferrer">@meridianmotion9 <span aria-hidden="true">↗</span></a>
-                </dd>
-              </div>
-            </dl>
-
-            <div class="visit-map">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3766.425667104996!2d73.13600641470433!3d19.26384218698048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be796677f43db43%3A0xb3bfbb0dfa16f21c!2s9%20Square%20Apartment!5e0!3m2!1sen!2sin!4v1714467000000!5m2!1sen!2sin"
-                title="Map showing Meridian Motion clinic at 9 Square Apartment, Khadakpada, Kalyan (W)"
-                width="600"
-                height="280"
-                loading="lazy"
-                allowfullscreen
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
             </div>
           </div>
-        </div>
         </div>
       </section>
     </main>
