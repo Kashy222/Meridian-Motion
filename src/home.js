@@ -1,6 +1,8 @@
 // Meridian Motion — Lightweight Progressive Enhancement (2026)
+import { initI18n } from "./i18n.js";
 
 (() => {
+  initI18n();
   const header = document.querySelector(".site-header");
   const inner = header?.querySelector(".header-inner");
   const menu = header?.querySelector("#site-menu");
