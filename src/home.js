@@ -304,15 +304,26 @@ import { initI18n } from "./i18n.js";
     scrollCue.addEventListener("click", () => dismissCue());
   }
 
-  // 6. Subtle Logo Navigation Loader (shows only when navigation takes >160ms)
+  // 6. Calm Logo-Inspired Navigation Loader (shows only when navigation takes >160ms)
   const loaderEl = document.createElement("div");
   loaderEl.className = "mm-loader";
   loaderEl.setAttribute("aria-hidden", "true");
   loaderEl.innerHTML =
     '<div class="mm-loader-bar"></div>' +
+    '<div class="mm-loader-stack">' +
     '<div class="mm-loader-emblem">' +
-    '<span class="mm-loader-ring"></span>' +
-    '<img src="images/favicon.png" alt="" width="50" height="50" />' +
+    '<span class="mm-loader-halo"></span>' +
+    '<svg class="mm-loader-orbit" viewBox="0 0 100 100" fill="none" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="46" stroke="rgba(91, 130, 45, 0.14)" stroke-width="2" />' +
+    '<path d="M50 4a46 46 0 0 1 42.3 27.8" stroke="#5b822d" stroke-width="2.6" stroke-linecap="round" />' +
+    '<path d="M50 96a46 46 0 0 1-28.9-10.2" stroke="#cbe669" stroke-width="2.4" stroke-linecap="round" />' +
+    "</svg>" +
+    '<img src="images/favicon.png" alt="" width="56" height="56" />' +
+    "</div>" +
+    '<div class="mm-loader-copy">' +
+    '<span class="mm-loader-brand">Meridian Motion</span>' +
+    '<span class="mm-loader-status">Opening page…</span>' +
+    "</div>" +
     "</div>";
   document.body.appendChild(loaderEl);
 

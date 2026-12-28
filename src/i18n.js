@@ -178,6 +178,10 @@ const DICT = {
     "Monday to Saturday": "सोमवार ते शनिवार",
     "Call / WhatsApp": "कॉल / व्हॉट्सॲप",
     "Call Now": "आता कॉल करा",
+    "Kalyan": "कल्याण",
+    "Khadakpada": "खडकपाडा",
+    "Dombivli": "डोंबिवली",
+    "Kalyan West": "कल्याण पश्चिम",
     "Instagram": "इन्स्टाग्राम",
     "Location": "पत्ता",
     "306, 3rd Floor, 9 Square Apartment, Sai Chowk, near Khadakpada Circle, Kalyan (W) 421301":
@@ -185,7 +189,7 @@ const DICT = {
 
     // Reviews
     "Patient Reviews": "रुग्णांचे अभिप्राय",
-    "What our patients say": "आमचे रुग्ण काय म्हणतात",
+    "What our patients say": "विश्वासाचे काही अनुभव",
     "Real feedback shared by patients treated at Meridian Motion.":
       "मेरिडियन मोशनमध्ये उपचार घेतलेल्या रुग्णांचे खरे अनुभव.",
     "All Reviews": "सर्व अभिप्राय",
@@ -577,6 +581,10 @@ const DICT = {
     "Monday to Saturday": "सोमवार से शनिवार",
     "Call / WhatsApp": "कॉल / व्हाट्सऐप",
     "Call Now": "अभी कॉल करें",
+    "Kalyan": "कल्याण",
+    "Khadakpada": "खड़कपाड़ा",
+    "Dombivli": "डोंबिवली",
+    "Kalyan West": "कल्याण पश्चिम",
     "Instagram": "इंस्टाग्राम",
     "Location": "पता",
     "306, 3rd Floor, 9 Square Apartment, Sai Chowk, near Khadakpada Circle, Kalyan (W) 421301":
@@ -936,11 +944,11 @@ function mountSwitchers() {
     switcher.setAttribute("data-no-i18n", "");
     switcher.innerHTML =
       '<button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<circle cx="12" cy="12" r="9" />' +
-      '<path d="M3 12h18" />' +
-      '<path d="M12 3a14 14 0 0 1 0 18" />' +
-      '<path d="M12 3a14 14 0 0 0 0 18" />' +
+      '<svg class="lang-icon" viewBox="0 0 28 24" fill="none" aria-hidden="true">' +
+      '<path d="M14.5 9.2h9.2A2.3 2.3 0 0 1 26 11.5v5.6a2.3 2.3 0 0 1-2.3 2.3h-.8V22l-2.6-2.6h-5.8a2.3 2.3 0 0 1-2.3-2.3v-5.6a2.3 2.3 0 0 1 2.3-2.3Z" fill="#233819" />' +
+      '<text x="20.4" y="16.9" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="8.2" font-weight="700">A</text>' +
+      '<path d="M4.3 2.4h10.2a2.5 2.5 0 0 1 2.5 2.5v6.4a2.5 2.5 0 0 1-2.5 2.5H8.3L5 16.9v-3.1h-.7a2.5 2.5 0 0 1-2.5-2.5V4.9a2.5 2.5 0 0 1 2.5-2.5Z" fill="#5b822d" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />' +
+      '<text x="9.4" y="11" text-anchor="middle" fill="#ffffff" font-family="Noto Sans Devanagari, sans-serif" font-size="8.4" font-weight="700">अ</text>' +
       "</svg>" +
       '<span data-lang-label>EN</span>' +
       "</button>" +
