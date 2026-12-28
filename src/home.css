@@ -312,6 +312,10 @@ button {
   .btn:hover svg {
     translate: 3px 0;
   }
+
+  .btn[href^="tel:"]:hover svg {
+    translate: 0 0;
+  }
 }
 
 .btn:active,
@@ -459,6 +463,33 @@ button {
   padding: 0.75rem var(--gutter);
 }
 
+.site-header::before {
+  content: "";
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 5.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.56) 48%,
+    rgba(255, 255, 255, 0.18) 78%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
 .header-shell {
   inline-size: min(100%, var(--container-max));
   margin-inline: auto;
@@ -483,7 +514,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 0.45rem 0.5rem 0.45rem 1.1rem;
+  padding: 0.45rem 0.5rem 0.45rem 0.6rem;
   min-block-size: 3.75rem;
 }
 
@@ -1248,9 +1279,9 @@ body.has-mobile-menu::before {
 
 .collage-stat-copy strong {
   font-family: var(--font-body);
-  font-size: var(--text-h3-lg);
+  font-size: clamp(1.375rem, 1.25rem + 0.35vw, 1.625rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.025em;
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -1355,17 +1386,19 @@ body.has-mobile-menu::before {
 .highlight-icon {
   display: grid;
   place-items: center;
-  inline-size: 2.35rem;
-  block-size: 2.35rem;
-  border-radius: var(--radius-sm);
-  background: rgba(208, 224, 136, 0.14);
-  color: var(--mm-leaf);
+  inline-size: 2.85rem;
+  block-size: 2.85rem;
+  background: none;
+  border: 0;
   flex-shrink: 0;
 }
 
-.highlight-icon svg {
-  inline-size: 1.15rem;
-  block-size: 1.15rem;
+.highlight-icon img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.24));
 }
 
 .highlight-item h3 {
@@ -1689,7 +1722,7 @@ body.has-mobile-menu::before {
 }
 
 /* ==========================================================================
-   Why Choose Us — Balanced 2×2 Botanical Cards (Zero Heavy Divider Lines)
+   Why Choose Us — Tactile 2×2 Botanical Cards with Filled Icons & Patterns
    ========================================================================== */
 .why-layout {
   display: grid;
@@ -1701,64 +1734,81 @@ body.has-mobile-menu::before {
 .why-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.125rem;
 }
 
 .why-row {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.45rem 1.5rem;
+  gap: 1.35rem;
+  padding: 1.55rem 1.55rem 1.65rem;
   border-radius: var(--radius-md);
-  background-color: var(--mm-cream);
-  border: 1px solid var(--mm-border);
+  background: linear-gradient(180deg, #ffffff 0%, #f8f7f1 100%);
+  border: 1px solid rgba(45, 63, 34, 0.1);
+  box-shadow: 0 2px 10px -4px rgba(25, 36, 21, 0.05);
   transition:
     transform var(--dur-base) var(--ease-out),
     border-color var(--dur-fast) ease,
-    box-shadow var(--dur-base) var(--ease-out),
-    background-color var(--dur-fast) ease;
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .why-row:hover {
-    background-color: var(--mm-white);
-    border-color: rgba(91, 130, 45, 0.28);
-    box-shadow: var(--shadow-sm);
+    border-color: rgba(85, 119, 45, 0.28);
+    box-shadow: 0 12px 28px -12px rgba(25, 36, 21, 0.12);
     transform: translateY(-2px);
   }
 }
 
 .why-row-top {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
 .why-num {
-  font-family: var(--font-body);
-  font-size: var(--text-meta);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  color: var(--mm-clay);
+  letter-spacing: -0.01em;
+  color: rgba(45, 63, 34, 0.22);
 }
 
 .why-icon {
   display: grid;
   place-items: center;
-  inline-size: 2.6rem;
-  block-size: 2.6rem;
-  border-radius: var(--radius-sm);
-  background: var(--mm-white);
-  border: 1px solid var(--mm-border);
-  color: var(--mm-olive);
-  box-shadow: var(--shadow-xs);
+  inline-size: 3.75rem;
+  block-size: 3.75rem;
+  flex-shrink: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
-.why-icon svg {
-  inline-size: 1.2rem;
-  block-size: 1.2rem;
+.why-icon img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(25, 36, 21, 0.12));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .why-row:hover .why-icon {
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+
+.why-body {
+  position: relative;
+  z-index: 1;
 }
 
 .why-row h3 {
@@ -1771,7 +1821,7 @@ body.has-mobile-menu::before {
 }
 
 .why-row p {
-  margin-block-start: 0.35rem;
+  margin-block-start: 0.4rem;
   font-size: var(--text-body);
   line-height: 1.56;
   color: var(--mm-muted);
@@ -2625,13 +2675,8 @@ body.has-mobile-menu::before {
   }
 
   .highlight-icon {
-    inline-size: 2rem;
-    block-size: 2rem;
-  }
-
-  .highlight-icon svg {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
   }
 
   .conditions-panel {

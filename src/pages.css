@@ -36,11 +36,12 @@
 
 .page-top-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem 2.25rem;
-  margin-block-end: clamp(2rem, 3.6vw, 2.75rem);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+  padding-block-end: clamp(1.75rem, 3vw, 2.35rem);
+  margin-block-end: clamp(2.75rem, 4.5vw, 3.75rem);
+  border-block-end: 1px solid var(--mm-border);
 }
 
 .page-top-copy {
@@ -303,14 +304,14 @@
 /* Detailed Service Rows (Services Page) */
 .service-detail-stack {
   display: grid;
-  gap: clamp(2.5rem, 4.5vw, 3.75rem);
+  gap: clamp(3.5rem, 6vw, 5.25rem);
 }
 
 .service-detail-row {
   display: grid;
   grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   align-items: center;
-  gap: clamp(1.75rem, 4.5vw, 3.5rem);
+  gap: clamp(2rem, 5vw, 4.25rem);
   scroll-margin-top: calc(var(--header-height) + 2.5rem);
 }
 
@@ -371,13 +372,14 @@
 .tag-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.32rem 0.75rem;
+  padding: 0.28rem 0.68rem;
   border-radius: var(--radius-pill);
   background: #e7f0d6;
   border: 1px solid rgba(91, 130, 45, 0.22);
   font-size: var(--text-meta);
   font-weight: 500;
   color: #1c3013;
+  white-space: nowrap;
 }
 
 /* Process / How It Works Steps */
