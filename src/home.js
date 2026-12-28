@@ -267,7 +267,7 @@
     });
   }
 
-  // 5. Delayed Scroll Cue on Homepage (shows after 3.5s idle, hides permanently on scroll)
+  // 5. Delayed Scroll Cue on Homepage (shows after 5s idle, hides permanently on scroll)
   const scrollCue = document.querySelector("[data-scroll-cue]");
   if (scrollCue) {
     let dismissed = window.scrollY > 20;
@@ -288,7 +288,7 @@
         if (!dismissed && window.scrollY <= 20) {
           scrollCue.classList.add("is-visible");
         }
-      }, 3500);
+      }, 5000);
     }
 
     window.addEventListener(
@@ -301,4 +301,69 @@
 
     scrollCue.addEventListener("click", () => dismissCue());
   }
+
+  // 6. Subtle Logo Navigation Loader (shows only when navigation takes >160ms)
+  const loaderEl = document.createElement("div");
+  loaderEl.className = "mm-loader";
+  loaderEl.setAttribute("aria-hidden", "true");
+  loaderEl.innerHTML =
+    '<div class="mm-loader-bar"></div>' +
+    '<div class="mm-loader-emblem">' +
+    '<span class="mm-loader-ring"></span>' +
+    '<img src="images/favicon.png" alt="" width="50" height="50" />' +
+    "</div>";
+  document.body.appendChild(loaderEl);
+
+  let loaderTimer = null;
+  const hideLoader = () => {
+    if (loaderTimer) {
+      clearTimeout(loaderTimer);
+      loaderTimer = null;
+    }
+    loaderEl.classList.remove("is-active");
+    loaderEl.setAttribute("aria-hidden", "true");
+  };
+
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    if (link.target && link.target !== "_self") return;
+    if (link.hasAttribute("download")) return;
+
+    const rawHref = link.getAttribute("href");
+    if (!rawHref || rawHref.startsWith("#") || /^(tel:|mailto:|javascript:)/i.test(rawHref)) return;
+
+    let nextUrl;
+    try {
+      nextUrl = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+
+    if (nextUrl.origin !== window.location.origin) return;
+    if (
+      nextUrl.pathname === window.location.pathname &&
+      nextUrl.search === window.location.search &&
+      nextUrl.hash
+    ) {
+      return;
+    }
+
+    if (loaderTimer) clearTimeout(loaderTimer);
+    loaderTimer = setTimeout(() => {
+      loaderEl.classList.add("is-active");
+      loaderEl.setAttribute("aria-hidden", "false");
+    }, 160);
+  });
+
+  window.addEventListener("pageshow", hideLoader);
+  window.addEventListener("pagehide", () => {
+    if (loaderTimer) {
+      clearTimeout(loaderTimer);
+      loaderTimer = null;
+    }
+  });
 })();
