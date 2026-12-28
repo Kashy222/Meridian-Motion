@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ovo&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/home.css" />
@@ -84,40 +84,16 @@
     </header>
 
     <main id="main-content">
-      <section class="page-hero" aria-labelledby="page-heading">
-        <div class="container">
-          <div class="page-hero-inner">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-              <a href="index.html">Home</a>
-              <span aria-hidden="true">/</span>
-              <span>About Us</span>
-            </nav>
+      <!-- Unified About Hero & Clinic Story Split -->
+      <section class="page-top is-tinted" aria-labelledby="page-heading">
+        <div class="container split-grid">
+          <div class="split-copy" data-reveal>
+            <p class="eyebrow">About Us</p>
             <h1 id="page-heading" class="page-title">
               We’re Here to Support Your <span class="accent">Recovery</span>
             </h1>
             <p class="page-lead">
-              A husband-and-wife physiotherapy team in Khadakpada, Kalyan (W), bringing together musculoskeletal care, sports rehabilitation, manual therapy, and dry needling under one calm roof.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Clinic Story Split -->
-      <section class="section" aria-labelledby="story-heading">
-        <div class="container split-grid">
-          <div class="split-media" data-reveal>
-            <img
-              src="images/clinic-reception.jpg"
-              alt="Meridian Motion Physiotherapy Clinic reception at 9 Square Apartment, Khadakpada, Kalyan (W)"
-              width="1200"
-              height="1085"
-            />
-          </div>
-          <div class="split-copy" data-reveal>
-            <p class="eyebrow">Our Story</p>
-            <h2 id="story-heading" class="section-title">Calm, one-on-one care built to last</h2>
-            <p>
-              Instead of crowded multi-bed routines, every session gives you unhurried time with your physiotherapist — focused on finding the root cause of your pain so progress holds up in daily life.
+              A husband-and-wife physiotherapy team in Khadakpada, Kalyan (W) — offering calm, one-on-one sessions focused on the root cause of pain so progress lasts.
             </p>
             <ul class="check-grid" aria-label="Core focus areas">
               <li>
@@ -137,6 +113,14 @@
                 <span>Home-Visit Care</span>
               </li>
             </ul>
+          </div>
+          <div class="split-media" data-reveal>
+            <img
+              src="images/clinic-reception.jpg"
+              alt="Meridian Motion Physiotherapy Clinic reception at 9 Square Apartment, Khadakpada, Kalyan (W)"
+              width="1200"
+              height="1085"
+            />
           </div>
         </div>
       </section>
@@ -216,7 +200,7 @@
       </section>
 
       <!-- What Makes Us Different -->
-      <section class="section section-warm" aria-labelledby="diff-heading">
+      <section class="section" aria-labelledby="diff-heading" style="border-block-start: 1px solid var(--mm-border);">
         <div class="container">
           <div class="section-head" data-reveal>
             <div class="section-head-copy">
@@ -273,69 +257,119 @@
                   height="776"
                   loading="lazy"
                 />
-                <div class="rank-medallion" aria-label="2nd Rank, MPT Musculoskeletal 2022–23" title="Secured 2nd Rank in Master of Physiotherapy (Musculoskeletal), 2022–23, among Deemed University colleges of Mumbai. Felicitated by the Indian Association of Physiotherapists, Mumbai Branch.">
-                  <svg viewBox="0 0 136 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <div class="rank-medallion" aria-label="2nd Rank, MPT Musculoskeletal 2022–23" title="Secured 2nd Rank in Master of Physiotherapy (Musculoskeletal), 2022–23, among Deemed University colleges of Mumbai. Felicitated by the Indian Association of Physiotherapists, Mumbai.">
+                  <svg viewBox="0 0 144 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <defs>
-                      <linearGradient id="mm-s-rim-a" x1="36" y1="10" x2="100" y2="78" gradientUnits="userSpaceOnUse">
+                      <!-- High-contrast brushed chrome/sterling silver bezel -->
+                      <linearGradient id="mm-s-rim-a" x1="38" y1="10" x2="106" y2="86" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#FFFFFF" />
-                        <stop offset="30%" stop-color="#DCE4EE" />
-                        <stop offset="58%" stop-color="#9AA5B4" />
-                        <stop offset="100%" stop-color="#F1F5F9" />
+                        <stop offset="16%" stop-color="#E8EDF3" />
+                        <stop offset="32%" stop-color="#7B8797" />
+                        <stop offset="50%" stop-color="#F8FAFC" />
+                        <stop offset="68%" stop-color="#647182" />
+                        <stop offset="86%" stop-color="#DCE4EE" />
+                        <stop offset="100%" stop-color="#536070" />
                       </linearGradient>
-                      <linearGradient id="mm-s-face-a" x1="42" y1="16" x2="94" y2="70" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFFFFF" />
-                        <stop offset="52%" stop-color="#EEF2F7" />
-                        <stop offset="100%" stop-color="#D4DCE6" />
+                      <linearGradient id="mm-s-bevel-a" x1="42" y1="80" x2="102" y2="14" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#475569" />
+                        <stop offset="45%" stop-color="#CBD5E1" />
+                        <stop offset="100%" stop-color="#FFFFFF" />
                       </linearGradient>
-                      <linearGradient id="mm-s-leaf-a" x1="12" y1="76" x2="124" y2="12" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#CBD5E1" />
-                        <stop offset="45%" stop-color="#FFFFFF" />
-                        <stop offset="100%" stop-color="#BAC5D3" />
+                      <!-- Satin brushed metallic coin dial -->
+                      <linearGradient id="mm-s-face-a" x1="44" y1="16" x2="100" y2="78" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F8FAFC" />
+                        <stop offset="28%" stop-color="#D7DFE9" />
+                        <stop offset="48%" stop-color="#FFFFFF" />
+                        <stop offset="72%" stop-color="#B8C4D2" />
+                        <stop offset="100%" stop-color="#E2E8F0" />
                       </linearGradient>
+                      <!-- Specular diagonal sheen band across medal -->
+                      <linearGradient id="mm-s-sheen-a" x1="36" y1="22" x2="96" y2="66" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+                        <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0" />
+                        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.52" />
+                        <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0" />
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                      <!-- Sculpted sterling silver laurel gradients -->
+                      <linearGradient id="mm-s-leaf-a" x1="10" y1="82" x2="58" y2="12" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#6B7888" />
+                        <stop offset="28%" stop-color="#E5ECF3" />
+                        <stop offset="48%" stop-color="#FFFFFF" />
+                        <stop offset="74%" stop-color="#909EAE" />
+                        <stop offset="100%" stop-color="#DCE4EE" />
+                      </linearGradient>
+                      <linearGradient id="mm-s-leaf-r-a" x1="134" y1="82" x2="86" y2="12" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#6B7888" />
+                        <stop offset="28%" stop-color="#E5ECF3" />
+                        <stop offset="48%" stop-color="#FFFFFF" />
+                        <stop offset="74%" stop-color="#909EAE" />
+                        <stop offset="100%" stop-color="#DCE4EE" />
+                      </linearGradient>
+                      <clipPath id="mm-s-clip-a">
+                        <circle cx="72" cy="46" r="28.3" />
+                      </clipPath>
                     </defs>
+
+                    <!-- Left sculpted sterling-silver laurel wreath -->
                     <g fill="url(#mm-s-leaf-a)">
-                      <path d="M51 77 C29 70 17 52 20 29 C22 21 26 15 31 11" stroke="url(#mm-s-leaf-a)" stroke-width="1.45" stroke-linecap="round" fill="none" opacity="0.92" />
-                      <path d="M31 11 C25 13 21 18 22 23 C27 21 31 16 31 11 Z" />
-                      <path d="M22 22 C15 21 10 26 12 32 C18 31 22 27 22 22 Z" />
-                      <path d="M18 34 C10 33 6 38 8 44 C14 44 18 40 18 34 Z" />
-                      <path d="M19 47 C11 47 7 52 10 58 C16 57 20 53 19 47 Z" />
-                      <path d="M24 59 C17 60 14 66 18 71 C23 69 26 65 24 59 Z" />
-                      <path d="M33 69 C26 72 25 78 30 81 C35 78 36 73 33 69 Z" />
-                      <path d="M27 25 C32 22 36 25 34 30 C29 31 26 29 27 25 Z" opacity="0.9" />
-                      <path d="M24 37 C29 35 33 38 31 43 C26 44 23 41 24 37 Z" opacity="0.9" />
-                      <path d="M26 50 C31 48 35 52 32 56 C27 57 25 54 26 50 Z" opacity="0.9" />
+                      <path d="M56 83 C32 76 19 56 22 31 C24 23 28 16 34 12" stroke="url(#mm-s-leaf-a)" stroke-width="1.35" stroke-linecap="round" fill="none" />
+                      <path d="M34 12 C27 14 23 19 24 24 C29 22 33 17 34 12 Z" />
+                      <path d="M25 22 C18 20 12 24 13 30 C19 30 23 27 25 22 Z" />
+                      <path d="M25 24 C30 21 35 23 34 29 C29 30 25 28 25 24 Z" opacity="0.86" />
+                      <path d="M21 34 C13 32 8 36 10 42 C16 43 20 39 21 34 Z" />
+                      <path d="M21 36 C27 33 32 36 30 42 C25 43 21 41 21 36 Z" opacity="0.86" />
+                      <path d="M21 47 C13 46 8 51 11 57 C17 56 21 52 21 47 Z" />
+                      <path d="M22 48 C28 46 33 49 30 55 C25 56 22 53 22 48 Z" opacity="0.86" />
+                      <path d="M25 60 C18 60 15 66 19 71 C24 69 27 65 25 60 Z" />
+                      <path d="M26 60 C32 59 36 63 33 68 C28 68 25 65 26 60 Z" opacity="0.86" />
+                      <path d="M34 71 C28 73 27 79 32 82 C37 79 37 74 34 71 Z" />
+                      <path d="M36 72 C41 70 46 73 43 79 C38 79 36 76 36 72 Z" opacity="0.86" />
                     </g>
-                    <g fill="url(#mm-s-leaf-a)" transform="translate(136, 0) scale(-1, 1)">
-                      <path d="M51 77 C29 70 17 52 20 29 C22 21 26 15 31 11" stroke="url(#mm-s-leaf-a)" stroke-width="1.45" stroke-linecap="round" fill="none" opacity="0.92" />
-                      <path d="M31 11 C25 13 21 18 22 23 C27 21 31 16 31 11 Z" />
-                      <path d="M22 22 C15 21 10 26 12 32 C18 31 22 27 22 22 Z" />
-                      <path d="M18 34 C10 33 6 38 8 44 C14 44 18 40 18 34 Z" />
-                      <path d="M19 47 C11 47 7 52 10 58 C16 57 20 53 19 47 Z" />
-                      <path d="M24 59 C17 60 14 66 18 71 C23 69 26 65 24 59 Z" />
-                      <path d="M33 69 C26 72 25 78 30 81 C35 78 36 73 33 69 Z" />
-                      <path d="M27 25 C32 22 36 25 34 30 C29 31 26 29 27 25 Z" opacity="0.9" />
-                      <path d="M24 37 C29 35 33 38 31 43 C26 44 23 41 24 37 Z" opacity="0.9" />
-                      <path d="M26 50 C31 48 35 52 32 56 C27 57 25 54 26 50 Z" opacity="0.9" />
+
+                    <!-- Right sculpted sterling-silver laurel wreath -->
+                    <g fill="url(#mm-s-leaf-r-a)" transform="translate(144, 0) scale(-1, 1)">
+                      <path d="M56 83 C32 76 19 56 22 31 C24 23 28 16 34 12" stroke="url(#mm-s-leaf-r-a)" stroke-width="1.35" stroke-linecap="round" fill="none" />
+                      <path d="M34 12 C27 14 23 19 24 24 C29 22 33 17 34 12 Z" />
+                      <path d="M25 22 C18 20 12 24 13 30 C19 30 23 27 25 22 Z" />
+                      <path d="M25 24 C30 21 35 23 34 29 C29 30 25 28 25 24 Z" opacity="0.86" />
+                      <path d="M21 34 C13 32 8 36 10 42 C16 43 20 39 21 34 Z" />
+                      <path d="M21 36 C27 33 32 36 30 42 C25 43 21 41 21 36 Z" opacity="0.86" />
+                      <path d="M21 47 C13 46 8 51 11 57 C17 56 21 52 21 47 Z" />
+                      <path d="M22 48 C28 46 33 49 30 55 C25 56 22 53 22 48 Z" opacity="0.86" />
+                      <path d="M25 60 C18 60 15 66 19 71 C24 69 27 65 25 60 Z" />
+                      <path d="M26 60 C32 59 36 63 33 68 C28 68 25 65 26 60 Z" opacity="0.86" />
+                      <path d="M34 71 C28 73 27 79 32 82 C37 79 37 74 34 71 Z" />
+                      <path d="M36 72 C41 70 46 73 43 79 C38 79 36 76 36 72 Z" opacity="0.86" />
                     </g>
-                    <circle cx="68" cy="44" r="32.5" fill="url(#mm-s-rim-a)" />
-                    <circle cx="68" cy="44" r="28" fill="url(#mm-s-face-a)" stroke="#64748B" stroke-width="0.7" />
-                    <circle cx="68" cy="44" r="25.5" fill="none" stroke="#475569" stroke-width="0.55" stroke-opacity="0.32" />
-                    <text x="68" y="42.5" text-anchor="middle" fill="#0F172A" font-family="Manrope, Inter, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em">2nd</text>
-                    <text x="68" y="54.5" text-anchor="middle" fill="#1E3016" font-family="Inter, sans-serif" font-size="8.6" font-weight="800" letter-spacing="0.14em">RANK</text>
-                    <text x="68" y="64" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="7" font-weight="700" letter-spacing="0.06em">MPT ’23</text>
+
+                    <!-- Center bottom silver clasp dot -->
+                    <circle cx="72" cy="84" r="2.3" fill="url(#mm-s-rim-a)" />
+
+                    <!-- Minted sterling-silver center medal -->
+                    <circle cx="72" cy="46" r="33.5" fill="url(#mm-s-rim-a)" />
+                    <circle cx="72" cy="46" r="29.6" fill="url(#mm-s-bevel-a)" />
+                    <circle cx="72" cy="46" r="28.3" fill="url(#mm-s-face-a)" />
+                    <rect x="42" y="16" width="60" height="60" fill="url(#mm-s-sheen-a)" clip-path="url(#mm-s-clip-a)" />
+                    <circle cx="72" cy="46" r="25.2" fill="none" stroke="#334155" stroke-width="0.55" stroke-opacity="0.34" />
+
+                    <!-- Crisp engraved typography with proper breathing room -->
+                    <text x="72" y="43.5" text-anchor="middle" fill="#0F172A" font-family="Manrope, Inter, sans-serif" font-size="21" font-weight="800" letter-spacing="-0.02em">2<tspan font-size="11.5" font-weight="700" dy="-6.2" dx="0.6">nd</tspan></text>
+                    <text x="72" y="55" text-anchor="middle" fill="#182B13" font-family="Inter, sans-serif" font-size="7.6" font-weight="800" letter-spacing="0.2em">RANK</text>
+                    <text x="72" y="64.5" text-anchor="middle" fill="#1E293B" font-family="Inter, sans-serif" font-size="6.8" font-weight="800" letter-spacing="0.08em">MPT ’23</text>
                   </svg>
                 </div>
               </div>
               <div class="team-info">
                 <h3>Dr. Rutuja Butala (PT)</h3>
                 <p class="team-creds">BPT · CDNT · MPT (Musculoskeletal)</p>
-                <p class="team-bio">Advanced training in dry needling. Treats the root cause of pain with patient-centered musculoskeletal and post-surgical rehab.</p>
+                <p class="team-bio">Advanced training in dry needling. Treats the root cause of pain.</p>
                 <div class="team-honor">
                   <p class="team-honor-head">
                     <span class="team-honor-dot" aria-hidden="true"></span>
-                    <strong>2nd Rank · MPT (Musculoskeletal), 2022–23</strong>
+                    <strong>2nd Rank · MPT (Musculoskeletal), <span class="no-break">2022–23</span></strong>
                   </p>
-                  <p class="team-honor-note">Secured 2nd Rank in Master of Physiotherapy (Musculoskeletal), 2022–23, among Deemed University colleges of Mumbai. Felicitated by the Indian Association of Physiotherapists, Mumbai Branch.</p>
+                  <p class="team-honor-note">Among Deemed University colleges of Mumbai. Felicitated by the Indian Association of Physiotherapists, Mumbai.</p>
                 </div>
               </div>
             </article>
@@ -353,7 +387,7 @@
               <div class="team-info">
                 <h3>Dr. Aaditya Shetye (PT)</h3>
                 <p class="team-creds">BPT · CKTP · CDNT · DTCM</p>
-                <p class="team-bio">Specializes in sports rehabilitation, manual therapy, dry needling, and Kinesio taping — focused on compassionate, hands-on care that gets you moving again.</p>
+                <p class="team-bio">Dry needling and kinesio taping, with a compassionate, hands-on approach.</p>
               </div>
             </article>
           </div>
@@ -391,21 +425,10 @@
                 <span>Physiotherapy Clinic</span>
               </span>
             </a>
-            <p>Balance Energy. Restore Motion.</p>
-            <a class="footer-btn-primary" href="contact.html">Book an Appointment</a>
-          </div>
-
-          <div class="footer-col">
-            <h3>Pages</h3>
-            <ul class="footer-nav-cols">
-              <li><a href="index.html">Home</a></li>
-              <li><a href="testimonials.html">Reviews</a></li>
-              <li><a href="about.html">About</a></li>
-              <li><a href="blog.html">Blog</a></li>
-              <li><a href="services.html">Services</a></li>
-              <li><a href="faq.html">FAQs</a></li>
-              <li><a href="contact.html">Contact</a></li>
-            </ul>
+            <a class="footer-btn-primary" href="contact.html">
+              <span>Book an Appointment</span>
+              <span class="footer-btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></span>
+            </a>
           </div>
 
           <div class="footer-col">

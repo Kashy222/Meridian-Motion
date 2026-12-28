@@ -2,50 +2,95 @@
    Meridian Motion — Inner Page Components (inherits tokens & base from home.css)
    ========================================================================== */
 
-/* Page Hero Banner (consistent sunlit botanical header on all inner pages) */
-.page-hero {
-  background: linear-gradient(112deg, #fbfcf8 0%, #f5f9ec 55%, #eaf2da 100%);
-  padding-block-start: clamp(7.25rem, 10.5vw, 8.75rem);
-  padding-block-end: clamp(2.5rem, 4.2vw, 3.5rem);
-  border-block-end: 1px solid var(--mm-border);
+/* Unified First Section for Inner Pages (replaces redundant empty page-hero banner) */
+.page-top {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block-start: clamp(6.75rem, 9.2vw, 8.25rem);
+  padding-block-end: clamp(3rem, 5vw, 4.5rem);
 }
 
-.page-hero-inner {
-  display: grid;
-  gap: 0.75rem;
-  max-inline-size: 48rem;
+.page-top.is-tinted {
+  background-color: var(--mm-cream);
+  border-block-end: 1px solid rgba(35, 56, 25, 0.06);
 }
 
-.breadcrumb {
+.page-top.is-tinted::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  inline-size: clamp(19rem, 34vw, 31rem);
+  aspect-ratio: 720 / 594;
+  inset-inline-end: -5rem;
+  inset-block-start: -3rem;
+  background: url("/images/meridian-mark-watermark.png") center / contain no-repeat;
+  opacity: 0.05;
+}
+
+.page-top > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-top-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: var(--text-meta);
-  font-weight: 500;
-  color: var(--mm-subtle);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2.25rem;
+  margin-block-end: clamp(2rem, 3.6vw, 2.75rem);
 }
 
-.breadcrumb a {
-  text-decoration: none;
-  color: var(--mm-olive);
-  transition: color var(--dur-fast) ease;
+.page-top-copy {
+  display: grid;
+  gap: 0.65rem;
+  max-inline-size: 46rem;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .breadcrumb a:hover {
-    color: var(--mm-olive-deep);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+.page-top-copy .eyebrow {
+  margin-block-end: 0;
+}
+
+.page-top-copy .page-lead {
+  max-inline-size: 58ch;
+}
+
+.page-top-head .page-actions {
+  margin-block-start: 0;
+}
+
+.page-top-head .journal-nav {
+  margin-block-end: 0;
+}
+
+.page-top .faq-intro {
+  position: sticky;
+  inset-block-start: calc(var(--header-height) + 2rem);
+}
+
+@media (max-width: 64rem) {
+  .page-top .faq-intro {
+    position: static;
+  }
+}
+
+@media (max-width: 44rem) {
+  .page-top.is-tinted::before {
+    inline-size: 14rem;
+    inset-inline-end: -3.25rem;
+    inset-block-start: -1.75rem;
+    opacity: 0.04;
   }
 }
 
 .page-title {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: var(--text-hero);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  line-height: 1.06;
+  letter-spacing: -0.018em;
   color: var(--mm-ink);
   text-wrap: balance;
 }
@@ -191,7 +236,7 @@
 }
 
 .stat-item strong {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-h3-lg);
   font-weight: 700;
   line-height: 1.1;
@@ -243,9 +288,9 @@
 .pillar-card h3 {
   font-family: var(--font-display);
   font-size: var(--text-h3);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.008em;
   color: var(--mm-ink);
 }
 
@@ -303,9 +348,9 @@
 .service-detail-body h2 {
   font-family: var(--font-display);
   font-size: var(--text-h3-lg);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.022em;
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
   color: var(--mm-ink);
 }
 
@@ -353,7 +398,7 @@
 }
 
 .step-num {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-meta);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -364,8 +409,8 @@
 .step-card h3 {
   font-family: var(--font-display);
   font-size: var(--text-h3);
-  font-weight: 700;
-  line-height: 1.25;
+  font-weight: 400;
+  line-height: 1.24;
   color: var(--mm-ink);
 }
 
@@ -426,9 +471,9 @@
   padding: 1.15rem 1.35rem;
   font-family: var(--font-display);
   font-size: var(--text-h3);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.3;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.008em;
   color: var(--mm-ink);
 }
 
@@ -541,9 +586,9 @@
 .journal-featured-head h2 {
   font-family: var(--font-display);
   font-size: var(--text-h2);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.12;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.014em;
   color: var(--mm-ink);
 }
 
@@ -573,7 +618,7 @@
 }
 
 .journal-sign span {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-meta);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -622,9 +667,9 @@
 .journal-card-body h2 {
   font-family: var(--font-display);
   font-size: var(--text-h3-lg);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.022em;
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
   color: var(--mm-ink);
 }
 
@@ -653,7 +698,7 @@
 }
 
 .journal-step span {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-meta);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -774,9 +819,9 @@
 .cta-band-copy h2 {
   font-family: var(--font-display);
   font-size: var(--text-h2);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.12;
-  letter-spacing: -0.026em;
+  letter-spacing: -0.014em;
   color: var(--mm-olive-deep);
 }
 

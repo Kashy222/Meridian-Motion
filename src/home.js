@@ -194,13 +194,12 @@
     document.fonts?.ready?.then(() => syncLayout(true));
     syncLayout(true);
 
-    // Keep mobile menu button accessible state fresh
+    // Keep mobile menu button accessible state fresh & toggle blur scrim below navbar
     if (menuButton) {
       menu.addEventListener("toggle", (event) => {
-        menuButton.setAttribute(
-          "aria-expanded",
-          String(event.newState === "open")
-        );
+        const open = event.newState === "open";
+        menuButton.setAttribute("aria-expanded", String(open));
+        document.body.classList.toggle("has-mobile-menu", open);
       });
     }
   }
