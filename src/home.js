@@ -323,40 +323,8 @@ import { initI18n } from "./i18n.js";
     const menuEl = document.getElementById("site-menu");
     if (!menuEl) return;
 
-    if (!menuEl.querySelector(".sheet-head")) {
-      const sheetHead = document.createElement("li");
-      sheetHead.className = "sheet-head";
-      sheetHead.setAttribute("data-no-i18n", "");
-      sheetHead.innerHTML =
-        '<a class="sheet-brand" href="index.html">' +
-        '<img src="images/favicon.png" alt="" width="36" height="36" />' +
-        "<span>Meridian Motion</span>" +
-        "</a>" +
-        '<button type="button" class="sheet-close" aria-label="Close menu">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' +
-        '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>' +
-        "</svg>" +
-        "</button>";
-      sheetHead.querySelector(".sheet-close").addEventListener("click", () => {
-        if (typeof menuEl.hidePopover === "function") {
-          try {
-            menuEl.hidePopover();
-          } catch {}
-        }
-        menuEl.classList.remove(":popover-open");
-      });
-      menuEl.prepend(sheetHead);
-    }
-
-    if (!menuEl.querySelector(".sheet-foot")) {
-      const sheetFoot = document.createElement("li");
-      sheetFoot.className = "sheet-foot";
-      sheetFoot.setAttribute("data-no-i18n", "");
-      sheetFoot.innerHTML =
-        '<span>Mon–Sat · 9 AM – 8 PM</span>' +
-        '<a href="tel:+919082277978">+91 90822 77978</a>';
-      menuEl.appendChild(sheetFoot);
-    }
+    const existingHead = menuEl.querySelector(".sheet-head");
+    if (existingHead) existingHead.remove();
 
     const items = menuEl.querySelectorAll(":scope > li");
     items.forEach((li) => {
