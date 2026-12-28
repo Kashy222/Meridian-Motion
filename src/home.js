@@ -304,6 +304,99 @@ import { initI18n } from "./i18n.js";
     scrollCue.addEventListener("click", () => dismissCue());
   }
 
+  const menuIcons = {
+    "index.html":
+      '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>',
+    "about.html":
+      '<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.5c2.6.2 5 2 5 4.8"/>',
+    services:
+      '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    "testimonials.html":
+      '<polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/>',
+    "blog.html":
+      '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 7.5h8"/><path d="M8 11.5h6"/>',
+    "faq.html":
+      '<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.6 2.6 0 0 1 5.1.8c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.2" r="0.6" fill="currentColor" stroke="none"/>',
+  };
+
+  const attachMenuIcons = () => {
+    const menuEl = document.getElementById("site-menu");
+    if (!menuEl) return;
+
+    if (!menuEl.querySelector(".sheet-head")) {
+      const sheetHead = document.createElement("li");
+      sheetHead.className = "sheet-head";
+      sheetHead.setAttribute("data-no-i18n", "");
+      sheetHead.innerHTML =
+        '<a class="sheet-brand" href="index.html">' +
+        '<img src="images/favicon.png" alt="" width="36" height="36" />' +
+        "<span>Meridian Motion</span>" +
+        "</a>" +
+        '<button type="button" class="sheet-close" aria-label="Close menu">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' +
+        '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>' +
+        "</svg>" +
+        "</button>";
+      sheetHead.querySelector(".sheet-close").addEventListener("click", () => {
+        if (typeof menuEl.hidePopover === "function") {
+          try {
+            menuEl.hidePopover();
+          } catch {}
+        }
+        menuEl.classList.remove(":popover-open");
+      });
+      menuEl.prepend(sheetHead);
+    }
+
+    if (!menuEl.querySelector(".sheet-foot")) {
+      const sheetFoot = document.createElement("li");
+      sheetFoot.className = "sheet-foot";
+      sheetFoot.setAttribute("data-no-i18n", "");
+      sheetFoot.innerHTML =
+        '<span>Mon–Sat · 9 AM – 8 PM</span>' +
+        '<a href="tel:+919082277978">+91 90822 77978</a>';
+      menuEl.appendChild(sheetFoot);
+    }
+
+    const items = menuEl.querySelectorAll(":scope > li");
+    items.forEach((li) => {
+      if (li.classList.contains("sheet-head") || li.classList.contains("lang-mobile-row")) return;
+      const target = li.querySelector(":scope > a, :scope > .dropdown-trigger");
+      if (!target || target.querySelector(".menu-link-icon")) return;
+      if (target.classList.contains("header-cta")) return;
+
+      let key = null;
+      if (target.classList.contains("dropdown-trigger")) {
+        key = "services";
+      } else {
+        const href = (target.getAttribute("href") || "").split("#")[0].split("/").pop();
+        key = menuIcons[href] ? href : null;
+      }
+      if (!key) return;
+
+      const iconWrap = document.createElement("span");
+      iconWrap.className = "menu-link-icon";
+      iconWrap.setAttribute("aria-hidden", "true");
+      iconWrap.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
+        menuIcons[key] +
+        "</svg>";
+
+      const chevron = target.querySelector("svg");
+      const labelNodes = [];
+      Array.from(target.childNodes).forEach((node) => {
+        if (node !== chevron) labelNodes.push(node);
+      });
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "menu-link-label";
+      labelNodes.forEach((n) => labelSpan.appendChild(n));
+
+      target.prepend(labelSpan);
+      target.prepend(iconWrap);
+    });
+  };
+  attachMenuIcons();
+
   // 6. Calm Logo-Inspired Navigation Loader (shows only when navigation takes >160ms)
   const loaderEl = document.createElement("div");
   loaderEl.className = "mm-loader";
