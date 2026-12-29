@@ -1,8 +1,11 @@
 // Meridian Motion — Lightweight Progressive Enhancement (2026)
 import { initI18n } from "./i18n.js";
+import { initCms } from "./cms.js";
+import { CMS_CONFIG } from "./cms-config.js";
 
 (() => {
   initI18n();
+  initCms();
   const header = document.querySelector(".site-header");
   const inner = header?.querySelector(".header-inner");
   const menu = header?.querySelector("#site-menu");
@@ -248,31 +251,124 @@ import { initI18n } from "./i18n.js";
   // 4. WhatsApp Appointment Request Helper (Contact Page — zero fake backend)
   const whatsappForm = document.querySelector("[data-whatsapp-form]");
   if (whatsappForm) {
+    let statusEl = whatsappForm.parentElement?.querySelector(".form-wa-status");
+    if (!statusEl) {
+      statusEl = document.createElement("p");
+      statusEl.className = "form-note form-wa-status";
+      statusEl.setAttribute("role", "status");
+      statusEl.setAttribute("aria-live", "polite");
+      statusEl.hidden = true;
+      whatsappForm.insertAdjacentElement("afterend", statusEl);
+    }
+
     whatsappForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (!whatsappForm.checkValidity()) {
+        whatsappForm.reportValidity();
+        return;
+      }
+
       const data = new FormData(whatsappForm);
       const name = String(data.get("name") || "").trim();
-      const phone = String(data.get("phone") || "").trim();
       const service = String(data.get("service") || "General consultation").trim();
       const message = String(data.get("message") || "").trim();
 
       const lines = [
         `Hello Meridian Motion, I would like to book an appointment.`,
         name ? `Name: ${name}` : "",
-        phone ? `Phone: ${phone}` : "",
         `Concern / Service: ${service}`,
         message ? `Notes: ${message}` : "",
       ].filter(Boolean);
 
       const url = `https://wa.me/919082277978?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+
+      // Optional non-blocking lead logging to the "Leads" tab in the same Google Sheet
+      if (CMS_CONFIG.leadWebhookUrl && CMS_CONFIG.leadWebhookUrl.startsWith("http")) {
+        const payload = JSON.stringify({
+          timestamp: new Date().toISOString(),
+          name,
+          service,
+          notes: message,
+          language: document.documentElement.getAttribute("data-lang") || "en",
+          page: window.location.pathname,
+        });
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(
+              CMS_CONFIG.leadWebhookUrl,
+              new Blob([payload], { type: "text/plain;charset=utf-8" })
+            );
+          } else {
+            fetch(CMS_CONFIG.leadWebhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              keepalive: true,
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: payload,
+            }).catch(() => {});
+          }
+        } catch {
+          // Never block the user's WhatsApp chat from opening
+        }
+      }
+
+      // Render direct fallback link first (handles popup blockers & Instagram in-app browser)
+      statusEl.replaceChildren();
+      statusEl.append("Opening WhatsApp chat with ");
+      const strongNum = document.createElement("strong");
+      strongNum.className = "no-break";
+      strongNum.textContent = "+91 90822 77978";
+      statusEl.append(strongNum, ". If it didn't open, ");
+      const directLink = document.createElement("a");
+      directLink.href = url;
+      directLink.target = "_blank";
+      directLink.rel = "noopener noreferrer";
+      directLink.style.color = "var(--mm-olive-deep)";
+      directLink.style.fontWeight = "600";
+      directLink.style.textDecoration = "underline";
+      directLink.textContent = "tap here to open WhatsApp";
+      statusEl.append(directLink, ".");
+      statusEl.hidden = false;
+
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        // Fallback for strict mobile/in-app browsers that block window.open
+        window.location.href = url;
+      }
+    });
+  }
+
+  // 4b. Blog Topic Filter Chips (actual filtering + active state)
+  const journalNav = document.querySelector(".journal-nav");
+  if (journalNav) {
+    const chips = Array.from(journalNav.querySelectorAll(".journal-chip"));
+    const guides = Array.from(document.querySelectorAll("#back-pain-signs, #sports-recovery, #daily-exercises"));
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", (event) => {
+        const targetHash = chip.getAttribute("href") || "";
+        const isAll = chip === chips[0];
+        if (!guides.length) return;
+
+        event.preventDefault();
+        chips.forEach((c) => c.classList.toggle("is-active", c === chip));
+
+        if (isAll) {
+          guides.forEach((el) => { el.hidden = false; });
+        } else {
+          const targetId = targetHash.replace(/^#/, "");
+          guides.forEach((el) => {
+            el.hidden = el.id !== targetId;
+          });
+        }
+      });
     });
   }
 
   // 5. Delayed Scroll Cue on Homepage (shows after 5s idle, hides permanently on scroll)
   const scrollCue = document.querySelector("[data-scroll-cue]");
   if (scrollCue) {
-    let dismissed = window.scrollY > 20;
+    let dismissed = window.scrollY > 4;
     let cueTimer = null;
 
     const dismissCue = () => {
@@ -287,7 +383,7 @@ import { initI18n } from "./i18n.js";
 
     if (!dismissed) {
       cueTimer = setTimeout(() => {
-        if (!dismissed && window.scrollY <= 20) {
+        if (!dismissed && window.scrollY <= 4) {
           scrollCue.classList.add("is-visible");
         }
       }, 5000);
@@ -296,7 +392,7 @@ import { initI18n } from "./i18n.js";
     window.addEventListener(
       "scroll",
       () => {
-        if (window.scrollY > 20) dismissCue();
+        if (window.scrollY > 4) dismissCue();
       },
       { passive: true }
     );

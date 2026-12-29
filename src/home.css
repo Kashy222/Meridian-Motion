@@ -722,9 +722,10 @@ button {
 }
 
 .site-menu[popover] > li.nav-dropdown > .dropdown-list a {
-  display: block;
-  min-block-size: 0;
-  padding: 0.45rem 0.5rem;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.55rem 0.6rem;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--mm-muted);
@@ -748,18 +749,36 @@ button {
 
 .site-menu[popover] > li.lang-mobile-row {
   margin-block-start: 0.35rem;
-  padding: 0.55rem 0 0.15rem;
+  padding: 0.65rem 0 0.2rem;
   border-block-start: 1px solid var(--mm-border);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.site-menu[popover] > li.lang-mobile-row .lang-mobile-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-inline: 0.15rem;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--mm-muted);
+}
+
+.site-menu[popover] > li.lang-mobile-row .lang-mobile-head svg {
+  inline-size: 1.2rem;
+  block-size: 1.05rem;
+  flex-shrink: 0;
 }
 
 .site-menu[popover] > li.lang-mobile-row .lang-segmented {
   background: var(--mm-cream);
   border: 1px solid var(--mm-border);
-  padding: 0.18rem;
+  padding: 0.16rem;
 }
 
 .site-menu[popover] > li.lang-mobile-row .lang-segmented button {
-  min-block-size: 2.15rem;
+  min-block-size: 2.2rem;
   font-size: var(--text-meta);
   color: var(--mm-muted);
 }
@@ -1066,6 +1085,17 @@ button {
   inline-size: auto;
   padding: 0.56rem 0.95rem;
   line-height: 1;
+}
+
+.site-header.is-wide .site-menu > li.nav-dropdown > .dropdown-trigger {
+  inline-size: auto;
+  padding: 0.56rem 0.6rem 0.56rem 0.95rem;
+  gap: 0.25rem;
+  line-height: 1;
+}
+
+.site-header.is-wide .menu-link-label {
+  flex: 0 1 auto;
 }
 
 .site-header.is-wide .dropdown-trigger {

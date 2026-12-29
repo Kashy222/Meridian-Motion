@@ -99,3 +99,35 @@ When wired into the site (`src/cms.js`):
 3. Share the 3 published CSV links with me.
 4. I will add `src/cms.js` (~90 lines of clean vanilla JS, zero dependencies), wire it into `index.html`, `testimonials.html`, and `blog.html`, test with fallback + live data, and push to GitHub/Vercel.
 5. *(Optional)* Bookmark the 3 Google Forms on Dr. Rutuja & Dr. Aaditya's phones for 1-tap photo uploads.
+
+---
+
+## Bonus Tab 4: `Leads` (Automatic WhatsApp Inquiry Logging — 100% Free)
+
+Whenever a visitor submits the **Message us on WhatsApp** form on `contact.html`, the site can silently log their inquiry straight into a **4th tab named `Leads`** inside the **same Google Sheet** (`Timestamp | Name | Service | Notes | Language | Page`) — **before** opening WhatsApp, with zero delay or popup failure!
+
+### 2-Minute One-Time Setup
+1. Add a 4th tab named **`Leads`** to your Google Sheet with row 1 headers:
+   `Timestamp` | `Name` | `Service` | `Notes` | `Language` | `Page`
+2. In the Sheet, click **Extensions → Apps Script** and paste this snippet:
+   ```js
+   function doPost(e) {
+     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Leads");
+     const data = JSON.parse(e.postData.contents || "{}");
+     sheet.appendRow([
+       data.timestamp || new Date().toISOString(),
+       data.name || "",
+       data.service || "",
+       data.notes || "",
+       data.language || "en",
+       data.page || "/contact.html",
+     ]);
+     return ContentService.createTextOutput("ok").setMimeType(ContentService.MimeType.TEXT);
+   }
+   ```
+3. Click **Deploy → New deployment → Web app**:
+   - **Execute as:** `Me`
+   - **Who has access:** `Anyone`
+4. Copy the generated Web App URL (`https://script.google.com/macros/s/.../exec`) and paste it into `leadWebhookUrl` inside **`src/cms-config.js`**.
+
+> **Safety Net:** If the script URL is empty or temporarily unreachable, the visitor's WhatsApp chat **always opens immediately** — lead logging never blocks or breaks the booking flow.

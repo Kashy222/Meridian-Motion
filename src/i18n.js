@@ -922,6 +922,9 @@ function applyLanguage(lang) {
   document.querySelectorAll("[data-lang-label]").forEach((el) => {
     el.textContent = LANG_META[target].code;
   });
+  document.querySelectorAll("[data-lang-heading]").forEach((el) => {
+    el.textContent = target === "en" ? "Language" : "भाषा";
+  });
   document.querySelectorAll("[data-lang-option]").forEach((btn) => {
     const active = btn.getAttribute("data-lang-option") === target;
     btn.setAttribute("aria-pressed", String(active));
@@ -999,6 +1002,15 @@ function mountSwitchers() {
     li.className = "lang-mobile-row";
     li.setAttribute("data-no-i18n", "");
     li.innerHTML =
+      '<div class="lang-mobile-head">' +
+      '<svg class="lang-icon" viewBox="0 0 28 24" fill="none" aria-hidden="true">' +
+      '<path d="M14.5 9.2h9.2A2.3 2.3 0 0 1 26 11.5v5.6a2.3 2.3 0 0 1-2.3 2.3h-.8V22l-2.6-2.6h-5.8a2.3 2.3 0 0 1-2.3-2.3v-5.6a2.3 2.3 0 0 1 2.3-2.3Z" fill="#233819" />' +
+      '<text x="20.4" y="16.9" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="8.2" font-weight="700">A</text>' +
+      '<path d="M4.3 2.4h10.2a2.5 2.5 0 0 1 2.5 2.5v6.4a2.5 2.5 0 0 1-2.5 2.5H8.3L5 16.9v-3.1h-.7a2.5 2.5 0 0 1-2.5-2.5V4.9a2.5 2.5 0 0 1 2.5-2.5Z" fill="#5b822d" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />' +
+      '<text x="9.4" y="11" text-anchor="middle" fill="#ffffff" font-family="Noto Sans Devanagari, sans-serif" font-size="8.4" font-weight="700">अ</text>' +
+      "</svg>" +
+      '<span data-lang-heading>Language</span>' +
+      "</div>" +
       '<div class="lang-segmented" role="group" aria-label="Language">' +
       '<button type="button" data-lang-option="en">EN</button>' +
       '<button type="button" data-lang-option="mr">मराठी</button>' +
