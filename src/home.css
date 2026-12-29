@@ -1252,17 +1252,18 @@ body.has-mobile-menu::before {
   inset-inline-start: 50%;
   z-index: 40;
   transform: translate(-50%, 8px);
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.12rem;
-  padding: 0.48rem 0.95rem 0.32rem;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--mm-border);
-  box-shadow: 0 8px 24px -10px rgba(25, 36, 21, 0.25);
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 22px -8px rgba(25, 36, 21, 0.25);
   color: var(--mm-olive-deep);
   text-decoration: none;
   opacity: 0;
@@ -1273,35 +1274,29 @@ body.has-mobile-menu::before {
     color var(--dur-fast) ease;
 }
 
-.scroll-cue span {
-  font-family: var(--font-body);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1;
-  opacity: 0.68;
+.scroll-cue > span:first-child {
+  display: none;
 }
 
 .scroll-chevrons {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  margin-block-start: -0.05rem;
+  justify-content: center;
 }
 
 .scroll-cue svg {
-  inline-size: 0.85rem;
-  block-size: 0.85rem;
+  inline-size: 1rem;
+  block-size: 1rem;
 }
 
 .scroll-cue svg:first-child {
-  opacity: 0.38;
+  opacity: 0.42;
 }
 
 .scroll-cue svg:last-child {
-  margin-block-start: -0.48rem;
-  opacity: 0.92;
+  margin-block-start: -0.58rem;
+  opacity: 0.96;
 }
 
 .scroll-cue.is-visible {
