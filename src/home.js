@@ -201,10 +201,18 @@ import { CMS_CONFIG } from "./cms-config.js";
 
     // Keep mobile menu button accessible state fresh & toggle blur scrim below navbar
     if (menuButton) {
+      const iconSvg = menuButton.querySelector("svg");
+      const openIconMarkup =
+        '<line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" />';
+      const closedIconMarkup = iconSvg ? iconSvg.innerHTML : "";
+
       menu.addEventListener("toggle", (event) => {
         const open = event.newState === "open";
         menuButton.setAttribute("aria-expanded", String(open));
         document.body.classList.toggle("has-mobile-menu", open);
+        if (iconSvg) {
+          iconSvg.innerHTML = open ? openIconMarkup : closedIconMarkup;
+        }
       });
     }
   }

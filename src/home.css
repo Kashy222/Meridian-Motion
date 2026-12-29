@@ -625,7 +625,12 @@ button {
 }
 
 .site-menu::backdrop {
-  background: rgba(19, 29, 15, 0.14);
+  background: transparent;
+}
+
+.menu-button[aria-expanded="true"] {
+  background: var(--mm-olive-deep);
+  color: var(--mm-white);
 }
 
 @supports not selector(:popover-open) {
