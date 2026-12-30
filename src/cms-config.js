@@ -14,5 +14,5 @@ export const CMS_CONFIG = {
   blogCsvUrl: `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Blog`,
   // Optional: paste your Google Apps Script Web App URL to log every WhatsApp
   // booking inquiry directly into the "Leads" tab of the same Google Sheet.
-  leadWebhookUrl: "",
+  leadWebhookUrl: "https://script.google.com/macros/s/AKfycbzxUQCqRzz_W-W45m3bHadg0pkzTPrwsCJGaWcYP5QZnlRJw74o0dfSRj2nF690WtT0LA/exec",
 };
