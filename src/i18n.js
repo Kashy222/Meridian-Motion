@@ -104,7 +104,7 @@ const DICT = {
       "फ्रॅक्चर आणि सांधे बदल शस्त्रक्रियेनंतर टप्प्याटप्प्याने सुरक्षित पुनर्वसन.",
     "Structured care to restore mobility, strength, and daily independence.":
       "हालचाल, ताकद आणि दैनंदिन स्वावलंबन परत मिळवण्यासाठी टप्प्याटप्प्याने उपचार.",
-    "Therapeutic Taping (CKTP)": "थेरप्युटिक टेपिंग (CKTP)",
+    "Kinesio Taping (CKTP)": "काइनेसियो टेपिंग (CKTP)",
     "Targeted kinesio taping to support healing joints and reduce strain.":
       "सांध्यांना आधार देण्यासाठी आणि ताण कमी करण्यासाठी किनेसिओ टेपिंग.",
     "Joint support and taping techniques to reduce strain and assist healing.":
@@ -507,7 +507,7 @@ const DICT = {
       "फ्रैक्चर और जॉइंट रिप्लेसमेंट सर्जरी के बाद चरणबद्ध सुरक्षित रिकवरी।",
     "Structured care to restore mobility, strength, and daily independence.":
       "मूवमेंट, ताकत और रोज़मर्रा की आत्मनिर्भरता वापस पाने के लिए चरणबद्ध उपचार।",
-    "Therapeutic Taping (CKTP)": "थेराप्यूटिक टेपिंग (CKTP)",
+    "Kinesio Taping (CKTP)": "काइनेसियो टेपिंग (CKTP)",
     "Targeted kinesio taping to support healing joints and reduce strain.":
       "जोड़ों को सहारा देने और खिंचाव कम करने के लिए किनेसियो टेपिंग।",
     "Joint support and taping techniques to reduce strain and assist healing.":

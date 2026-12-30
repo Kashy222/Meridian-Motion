@@ -32,9 +32,11 @@ import { CMS_CONFIG } from "./cms-config.js";
     const positionSubmenu = () => {
       if (!isWide) return;
       const shellRect = headerShell.getBoundingClientRect();
+      const targetWidth = Math.round(Math.min(shellRect.width * 0.84, 960));
+      const targetLeft = Math.round(shellRect.left + (shellRect.width - targetWidth) / 2);
       submenu.style.top = `${Math.round(shellRect.bottom + 10)}px`;
-      submenu.style.left = `${Math.round(shellRect.left)}px`;
-      submenu.style.width = `${Math.round(shellRect.width)}px`;
+      submenu.style.left = `${targetLeft}px`;
+      submenu.style.width = `${targetWidth}px`;
     };
 
     const closeSubmenu = () => {

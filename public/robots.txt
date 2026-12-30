@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://meridian-motion.vercel.app/sitemap.xml
+Sitemap: https://meridianmotion.in/sitemap.xml
