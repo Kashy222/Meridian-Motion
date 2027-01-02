@@ -547,3 +547,9 @@ import { CMS_CONFIG } from "./cms-config.js";
     }
   });
 })();
+
+// Vercel Web Analytics (zero-dependency, privacy-friendly)
+const va = document.createElement("script");
+va.defer = true;
+va.src = "/_vercel/insights/script.js";
+document.head.appendChild(va);
